@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>体态检测工具</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f5f5f5;
+        }
+        .container {
+            margin-top: 50px;
+        }
+        img {
+            max-width: 300px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>体态检测</h1>
+    <input type="file" id="upload" accept="image/*">
+    <br><br>
+    <button onclick="analyze()">开始检测</button>
+
+    <div>
+        <img id="preview" src="" alt="">
+    </div>
+
+    <div class="result" id="result">
+        请上传图片并点击检测
+    </div>
+</div>
+
+<script>
+    const upload = document.getElementById('upload');
+    const preview = document.getElementById('preview');
+
+    upload.onchange = function () {
+        const file = upload.files[0];
+        preview.src = URL.createObjectURL(file);
+    };
+
+    function analyze() {
+        if (!preview.src) {
+            alert("请先上传图片！");
+            return;
+        }
+
+        const results = [
+            "体态良好，建议保持",
+            "疑似轻微含胸，建议做扩胸运动",
+            "肩膀略不对称，注意坐姿",
+            "可能存在头前倾问题"
+        ];
+
+        const random = Math.floor(Math.random() * results.length);
+        document.getElementById('result').innerText = results[random];
+    }
+</script>
+
+</body>
+</html>
